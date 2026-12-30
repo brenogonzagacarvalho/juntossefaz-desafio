@@ -1,10 +1,15 @@
 import { spawn } from 'node:child_process';
 
-const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+function spawnNpm(args) {
+  if (process.platform === 'win32') {
+    return spawn('cmd.exe', ['/d', '/s', '/c', 'npm', ...args], { stdio: 'inherit' });
+  }
+  return spawn('npm', args, { stdio: 'inherit' });
+}
 
 const processes = [
-  spawn(npmCmd, ['--prefix', 'backend', 'run', 'dev'], { stdio: 'inherit', shell: process.platform === 'win32' }),
-  spawn(npmCmd, ['--prefix', 'frontend', 'run', 'dev'], { stdio: 'inherit', shell: process.platform === 'win32' }),
+  spawnNpm(['--prefix', 'backend', 'run', 'dev']),
+  spawnNpm(['--prefix', 'frontend', 'run', 'dev']),
 ];
 
 function shutdown(signal) {
