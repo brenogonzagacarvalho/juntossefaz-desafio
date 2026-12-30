@@ -8,8 +8,12 @@ export const openApiSpec = {
   },
   servers: [
     {
+      url: '/',
+      description: 'Servidor atual',
+    },
+    {
       url: 'http://localhost:3001',
-      description: 'Servidor local de desenvolvimento',
+      description: 'Servidor local padrão',
     },
   ],
   tags: [
