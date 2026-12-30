@@ -1,4 +1,29 @@
+# Dependencies
 node_modules/
+
+# Build outputs
 dist/
+build/
+
+# Environment variables (never commit secrets)
 .env
+.env.local
+.env.*.local
+
+# SQLite database files
 *.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Logs and test coverage
+*.log
+npm-debug.log*
+coverage/
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,1 +1,1 @@
-{"name":"backend","private":true,"type":"module","scripts":{"dev":"node --watch src/server.js","start":"node src/server.js","test":"node --test"},"dependencies":{"cors":"^2.8.5","express":"^4.21.2"}}
+{"name":"backend","private":true,"type":"module","scripts":{"dev":"node --watch src/server.js","start":"node src/server.js","test":"node --test"},"dependencies":{"cors":"^2.8.5","dotenv":"^18.0.10","express":"^4.21.2","helmet":"^9.0.0","swagger-ui-express":"^5.0.1","zod":"^4.6.7"}}
